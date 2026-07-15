@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3학년 8반 수시 1대1 상담 예약 시스템</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter & Pretentard-like Font Load -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-indigo-900 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="bg-amber-400 text-indigo-900 font-extrabold px-3 py-1 rounded-lg text-sm tracking-wider">3-8</span>
+                <h1 class="text-lg md:text-xl font-bold tracking-tight">수시 상담 예약</h1>
+            </div>
+            <div class="flex space-x-1 md:space-x-2">
+                <button onclick="switchTab('client')" id="btn-tab-client" class="px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 bg-white/10 text-white hover:bg-white/20">
+                    <i class="fa-solid fa-calendar-check mr-1.5"></i>상담 예약하기
+                </button>
+                <button onclick="switchTab('check')" id="btn-tab-check" class="px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 text-indigo-100 hover:text-white hover:bg-white/10">
+                    <i class="fa-solid fa-file-invoice mr-1.5"></i>예약 확인/대학제출
+                </button>
+                <button onclick="switchTab('teacher')" id="btn-tab-teacher" class="px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 text-indigo-100 hover:text-white hover:bg-white/10">
+                    <i class="fa-solid fa-user-tie mr-1.5"></i>선생님 전용
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:py-8">
+        
+        <!-- Global Guide Card -->
+        <div class="bg-white border-l-4 border-indigo-600 rounded-r-xl shadow-sm p-4 md:p-6 mb-6">
+            <div class="flex items-start space-x-3">
+                <div class="p-2 bg-indigo-50 rounded-lg text-indigo-600 mt-0.5">
+                    <i class="fa-solid fa-bullhorn text-lg"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-bold text-slate-900 text-base md:text-lg">3학년 8반 수시 1대1 맞춤 상담 안내</h3>
+                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                        대학 수시 모집 지원을 앞두고 1대1 집중 상담이 진행됩니다. 원활한 진행을 위해 선착순으로 비어있는 시간대에 본인 이름으로 예약을 완료해 주세요!
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-3 text-xs md:text-sm text-slate-500">
+                        <div class="flex items-center"><i class="fa-regular fa-calendar-days text-indigo-500 w-5"></i><strong>상담 기간:</strong>&nbsp;8월 11일(화) ~ 14일(금) [4일간]</div>
+                        <div class="flex items-center"><i class="fa-regular fa-clock text-indigo-500 w-5"></i><strong>상담 시간:</strong>&nbsp;오후 1:00 ~ 오후 5:30 (인당 30분, 휴식 10분)</div>
+                        <div class="flex items-center text-rose-600 font-semibold"><i class="fa-solid fa-triangle-exclamation w-5"></i>시간 내 예약하지 못했거나 부득이하게 상담을 끝내지 못한 경우, 개학 후 이어서 전원 상담을 진행합니다. 걱정하지 마세요!</div>
+                        <div class="flex items-center text-emerald-700 font-semibold"><i class="fa-solid fa-file-arrow-up w-5"></i><strong>희망 대학 종이:</strong>&nbsp;예약할 때는 첨부하지 않고, 예약 완료 후 나중에 천천히 찍어서 업로드하면 됩니다.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 1: Client Booking Page -->
+        <div id="tab-client" class="tab-content transition-all duration-300">
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">상담 시간표 예약 현황</h2>
+                    <p class="text-xs md:text-sm text-slate-500">예약하고자 하는 날짜를 탭한 뒤 원하시는 시간을 선택해 주세요.</p>
+                </div>
+                <div class="flex items-center space-x-2 bg-indigo-50 px-3 py-1.5 rounded-full text-xs text-indigo-700 font-semibold">
+                    <span class="w-2.5 h-2.5 bg-indigo-600 rounded-full animate-pulse"></span>
+                    <span>실시간 선착순 예약제</span>
+                </div>
+            </div>
+
+            <!-- Date Selector Tabs -->
+            <div class="grid grid-cols-4 gap-2 mb-6 bg-slate-100 p-1.5 rounded-xl">
+                <button onclick="selectDate(0)" id="date-tab-0" class="date-tab py-3 text-center rounded-lg transition-all duration-200 font-bold text-sm bg-white text-indigo-900 shadow-sm">
+                    <span class="block text-xs font-medium text-slate-400">8/11 (화)</span>
+                    <span>1일차</span>
+                </button>
+                <button onclick="selectDate(1)" id="date-tab-1" class="date-tab py-3 text-center rounded-lg transition-all duration-200 font-bold text-sm text-slate-600 hover:bg-slate-50">
+                    <span class="block text-xs font-medium text-slate-400">8/12 (수)</span>
+                    <span>2일차</span>
+                </button>
+                <button onclick="selectDate(2)" id="date-tab-2" class="date-tab py-3 text-center rounded-lg transition-all duration-200 font-bold text-sm text-slate-600 hover:bg-slate-50">
+                    <span class="block text-xs font-medium text-slate-400">8/13 (목)</span>
+                    <span>3일차</span>
+                </button>
+                <button onclick="selectDate(3)" id="date-tab-3" class="date-tab py-3 text-center rounded-lg transition-all duration-200 font-bold text-sm text-slate-600 hover:bg-slate-50">
+                    <span class="block text-xs font-medium text-slate-400">8/14 (금)</span>
+                    <span>4일차</span>
+                </button>
+            </div>
+
+            <!-- Time Slots Grid -->
+            <div id="slots-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Dynamic Slots will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Tab 2: My Reservation & University Sheet Upload Center -->
+        <div id="tab-check" class="tab-content hidden transition-all duration-300">
+            <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-md border border-slate-100 p-6">
+                <div class="text-center mb-6">
+                    <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fa-solid fa-file-arrow-up text-xl"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-900">내 예약 확인 및 희망 대학 업로드</h2>
+                    <p class="text-xs md:text-sm text-slate-500 mt-1">
+                        예약 당시 설정한 학번과 비밀번호를 통해 안전하게 로그인한 후, 배부받은 희망 대학 조사 종이 사진을 첨부할 수 있습니다.
+                    </p>
+                </div>
+
+                <!-- Step 1: Login Box -->
+                <div id="check-login-section">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">학번 (5자리)</label>
+                            <input type="number" id="check-student-no" placeholder="예: 30801" class="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">비밀번호 (4자리)</label>
+                            <input type="password" id="check-passcode" placeholder="숫자 4자리 입력" maxlength="4" class="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                        </div>
+                        <button onclick="verifyAndLoadMyReservation()" class="w-full bg-indigo-600 text-white font-bold py-3 rounded-lg hover:bg-indigo-700 transition duration-200 text-sm mt-2 shadow-sm">
+                            <i class="fa-solid fa-key mr-2"></i>조회 및 로그인
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: My Reservation Details & Upload (Hidden Initially) -->
+                <div id="check-details-section" class="hidden space-y-6">
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="bg-indigo-200 text-indigo-800 text-xs font-bold px-2 py-0.5 rounded" id="badge-my-no">학번</span>
+                                <h3 class="text-lg font-bold text-indigo-950 mt-1" id="text-my-name">이름</h3>
+                            </div>
+                            <button onclick="logoutMyReservation()" class="text-xs text-slate-500 hover:text-rose-600 underline font-medium">로그아웃</button>
+                        </div>
+                        <hr class="my-3 border-indigo-100">
+                        <div class="space-y-1.5 text-sm text-indigo-900">
+                            <div><i class="fa-regular fa-calendar-check mr-2 w-4"></i><strong>상담일시:</strong> <span id="text-my-datetime">날짜 및 시간</span></div>
+                            <div><i class="fa-solid fa-phone mr-2 w-4"></i><strong>연락처:</strong> <span id="text-my-phone">010-0000-0000</span></div>
+                        </div>
+                    </div>
+
+                    <!-- File Upload Center -->
+                    <div class="border-2 border-dashed border-slate-200 rounded-xl p-5 text-center bg-slate-50 hover:bg-slate-100/50 transition duration-200 cursor-pointer relative" id="drop-zone">
+                        <input type="file" id="file-university" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="handleFileSelect(event)">
+                        <div class="space-y-2" id="upload-prompt">
+                            <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto">
+                                <i class="fa-solid fa-camera text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">희망 대학 종이 사진 올리기</p>
+                                <p class="text-xs text-slate-400 mt-0.5">클릭하거나 여기로 이미지를 드래그하세요</p>
+                                <p class="text-[11px] text-indigo-600 font-semibold mt-1 bg-indigo-50 px-2 py-0.5 rounded-full inline-block">모바일 기기에서 바로 사진 촬영 첨부 가능</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Preview Box -->
+                        <div id="image-preview-container" class="hidden space-y-3">
+                            <div class="relative inline-block mx-auto max-h-64 rounded-lg overflow-hidden border border-slate-200">
+                                <img id="img-preview" src="" alt="희망대학 서류 미리보기" class="max-h-60 mx-auto object-contain">
+                                <button onclick="removeSelectedFile(event)" class="absolute top-2 right-2 bg-rose-600 text-white rounded-full p-1.5 shadow hover:bg-rose-700 transition">
+                                    <i class="fa-solid fa-trash text-xs"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium" id="preview-filename">파일명.png</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <button onclick="saveUniversitySheet()" id="btn-save-sheet" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-lg hover:bg-emerald-700 transition duration-200 text-sm shadow-sm">
+                            <i class="fa-solid fa-cloud-arrow-up mr-2"></i>서류 정보 등록하기
+                        </button>
+                        <button onclick="cancelMyReservation()" class="w-full bg-white text-rose-600 border border-rose-200 font-semibold py-2.5 rounded-lg hover:bg-rose-50 transition duration-200 text-xs">
+                            <i class="fa-solid fa-ban mr-1.5"></i>상담 예약 취소하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Teacher Admin Dashboard -->
+        <div id="tab-teacher" class="tab-content hidden transition-all duration-300">
+            <!-- Password Entry Screen -->
+            <div id="teacher-lock-screen" class="max-w-md mx-auto bg-white rounded-2xl shadow-md border border-slate-100 p-6 text-center">
+                <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-lock text-xl"></i>
+                </div>
+                <h2 class="text-xl font-bold text-slate-900">선생님 전용 관리 페이지</h2>
+                <p class="text-xs text-slate-500 mt-1 mb-6">3학년 8반 상담 일정을 모니터링하고 학생들의 제출물을 볼 수 있습니다.</p>
+                
+                <div class="space-y-4">
+                    <input type="password" id="teacher-passcode" placeholder="마스터 비밀번호 입력 (초기값: 3838)" class="w-full px-4 py-2.5 border border-slate-200 rounded-lg text-center tracking-widest text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <button onclick="verifyTeacherAccess()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-lg transition duration-200 text-sm">
+                        관리자 모드 접속
+                    </button>
+                </div>
+            </div>
+
+            <!-- Teacher Console (Hidden initially) -->
+            <div id="teacher-console" class="hidden space-y-6">
+                <div class="flex flex-wrap justify-between items-center gap-4 bg-slate-900 text-white p-5 rounded-2xl shadow-md">
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-amber-400 text-slate-950 font-bold px-2 py-0.5 rounded text-xs">관리자 모드</span>
+                            <h2 class="text-xl font-bold">3학년 8반 수시 상담 마스터 보드</h2>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1">예약 현황과 학생들의 희망대학 종이 업로드 상태를 종합 관리합니다.</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="exportReservations()" class="bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-700">
+                            <i class="fa-solid fa-file-excel mr-1"></i>엑셀 복사용 복사
+                        </button>
+                        <button onclick="logoutTeacher()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">
+                            <i class="fa-solid fa-right-from-bracket mr-1"></i>로그아웃
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Statistics Board -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                        <p class="text-xs font-semibold text-slate-400">총 시간표 슬롯</p>
+                        <p class="text-2xl font-bold text-slate-800 mt-1">28개</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                        <p class="text-xs font-semibold text-slate-400">예약 완료</p>
+                        <p class="text-2xl font-bold text-indigo-600 mt-1" id="stat-reserved">0명</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                        <p class="text-xs font-semibold text-slate-400">잔여 슬롯</p>
+                        <p class="text-2xl font-bold text-emerald-600 mt-1" id="stat-empty">28개</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                        <p class="text-xs font-semibold text-slate-400">대학조사 종이 제출</p>
+                        <p class="text-2xl font-bold text-amber-600 mt-1" id="stat-uploaded font-bold">0건</p>
+                    </div>
+                </div>
+
+                <!-- Integrated Master Table of 28 slots -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                        <h3 class="font-bold text-slate-900">전체 28개 슬롯 마스터 리스트</h3>
+                        <span class="text-xs text-slate-400">가장 최근 정보 기준 실시간 업데이트</span>
+                    </div>
+                    <div class="overflow-x-auto custom-scrollbar">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 text-xs font-bold uppercase tracking-wider border-b border-slate-100">
+                                    <th class="py-3 px-4">날짜 (구분)</th>
+                                    <th class="py-3 px-4">상담 시간</th>
+                                    <th class="py-3 px-4">학번</th>
+                                    <th class="py-3 px-4">학생명</th>
+                                    <th class="py-3 px-4">연락처</th>
+                                    <th class="py-3 px-4 text-center">종이 서류</th>
+                                    <th class="py-3 px-4 text-center font-normal">관리</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacher-table-body" class="text-sm text-slate-600 divide-y divide-slate-100">
+                                <!-- Generated Dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Floating Reservation Modal (Client) -->
+    <div id="modal-reserve" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden transition-all duration-300 opacity-0">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden transform scale-95 transition-all duration-300" id="modal-reserve-content">
+            <div class="bg-indigo-900 text-white p-5">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-bold">1대1 수시 상담 예약하기</h3>
+                    <button onclick="closeReserveModal()" class="text-white/70 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+                <div class="mt-2 text-xs text-indigo-200 bg-white/10 p-2.5 rounded-lg flex items-center">
+                    <i class="fa-solid fa-calendar-check mr-2"></i>
+                    <span id="reserve-target-time">날짜 및 시간 표시</span>
+                </div>
+            </div>
+            <div class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">학번 (5자리 필수)</label>
+                    <input type="number" id="input-student-no" placeholder="예: 30801 (3학년 8반 1번)" class="w-full px-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">이름 (실명 입력)</label>
+                    <input type="text" id="input-student-name" placeholder="예: 홍길동" class="w-full px-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">상담 관리 비밀번호 (숫자 4자리)</label>
+                    <input type="password" id="input-passcode" placeholder="예약 조회 및 서류 등록 시 필요" maxlength="4" class="w-full px-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <p class="text-[10px] text-indigo-600 mt-1">※ 나중에 희망 대학 종이를 올릴 때 사용해야 하므로 기억해 두세요!</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">전화번호</label>
+                    <input type="tel" id="input-phone" placeholder="예: 010-1234-5678" class="w-full px-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                
+                <div class="bg-amber-50 border border-amber-100 p-3 rounded-lg">
+                    <p class="text-[11px] text-amber-800 leading-relaxed font-medium">
+                        <i class="fa-solid fa-circle-info mr-1"></i> <strong>종이 제출 안내:</strong> 상담에 필요한 희망 대학 신청서는 예약 시점에 첨부하지 않고, 예약이 완료된 후 "내 예약 확인 및 서류 업로드" 메뉴를 통해 나중에 사진으로 제출하시면 됩니다.
+                    </p>
+                </div>
+
+                <div class="flex space-x-3 pt-2">
+                    <button onclick="closeReserveModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold py-2.5 rounded-lg text-sm transition">취소</button>
+                    <button onclick="submitReservation()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-lg text-sm transition shadow-sm">예약 확정</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View University Document Modal (Teacher View Only) -->
+    <div id="modal-viewer" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden transition-all duration-300 opacity-0">
+        <div class="bg-white w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="bg-slate-900 text-white p-4 flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold text-base" id="viewer-title">학번 이름의 제출 자료</h3>
+                    <p class="text-xs text-slate-400 mt-0.5" id="viewer-subtitle">희망 대학 및 학과 조사 내용</p>
+                </div>
+                <button onclick="closeViewerModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="p-6 bg-slate-100 overflow-y-auto flex-grow flex items-center justify-center">
+                <img id="viewer-image" src="" alt="학생 업로드 이미지" class="max-w-full max-h-[60vh] object-contain rounded border border-slate-300 shadow">
+            </div>
+            <div class="p-4 bg-white border-t border-slate-100 flex justify-between items-center">
+                <p class="text-xs text-slate-500 font-medium">원본 다운로드는 마우스 우클릭 후 '이미지를 다른 이름으로 저장'을 이용하세요.</p>
+                <button onclick="closeViewerModal()" class="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-slate-800 transition">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert / Custom Modal Message dialog to avoid standard window.alert() -->
+    <div id="modal-alert" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white w-full max-w-sm rounded-xl shadow-lg p-5 text-center">
+            <div id="alert-icon" class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid text-xl"></i>
+            </div>
+            <h4 id="alert-title" class="font-bold text-slate-950 text-base">알림</h4>
+            <p id="alert-msg" class="text-xs text-slate-500 mt-2 whitespace-pre-line leading-relaxed"></p>
+            <button onclick="closeAlert()" class="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg text-sm transition">확인</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 border-t border-slate-200 py-6 mt-12 text-center text-xs text-slate-400">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="font-semibold text-slate-500">3학년 8반 고유의 프라이빗 상담 예약 환경</p>
+            <p class="mt-1">Developed for Class 3-8 Counseling Management. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK Modules -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, getDocs, onSnapshot, query, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Slot Layout Definition (7 slots per day)
+        // 13:00 to 17:30 (30 mins counsel, 10 mins break)
+        const SLOT_DEFINITIONS = [
+            { id: 0, start: "13:00", end: "13:30" },
+            { id: 1, start: "13:40", end: "14:10" },
+            { id: 2, start: "14:20", end: "14:50" },
+            { id: 3, start: "15:00", end: "15:30" },
+            { id: 4, start: "15:40", end: "16:10" },
+            { id: 5, start: "16:20", end: "16:50" },
+            { id: 6, start: "17:00", end: "17:30" }
+        ];
+
+        const DATES = [
+            { code: "0811", label: "8월 11일 (화)" },
+            { code: "0812", label: "8월 12일 (수)" },
+            { code: "0813", label: "8월 13일 (목)" },
+            { code: "0814", label: "8월 14일 (금)" }
+        ];
+
+        // Global State
+        let currentSelectedDateIndex = 0; // 0: 8/11, 1: 8/12, etc.
+        let activeReservationTarget = null; // { dateCode, slotId }
+        let currentAuthUser = null;
+        let reservationData = {}; // Map of "dateCode_slotId" -> data
+        let loggedInReservation = null; // Storing matching data for client upload view
+        let teacherAccessVerified = false;
+        let fileUploadBase64 = null;
+        let fileUploadName = null;
+
+        // Firebase Guardrails & Setup
+        let db = null;
+        let auth = null;
+        let appId = "counseling-308-v2";
+        let isFirebaseActive = false;
+
+        // Initialize App and FireStore
+        async function setupFirebase() {
+            try {
+                // Read Firebase environment parameters if available
+                const finalAppId = typeof __app_id !== 'undefined' ? __app_id : appId;
+                
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    // Authenticaton Step - Priority Token or Anonymous
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    
+                    isFirebaseActive = true;
+                    console.log("Firebase initialized successfully inside safe sandbox.");
+                } else {
+                    console.warn("Using LocalStorage fallback. Firestore configuration not found.");
+                    initLocalStorageFallback();
+                }
+            } catch (err) {
+                console.error("Firebase startup failed, falling back to LocalStorage:", err);
+                initLocalStorageFallback();
+            }
+
+            // Sync Database Structure
+            syncData();
+        }
+
+        // Setup LocalStorage Dummy fallback structure so the page is fully functional without Firebase
+        function initLocalStorageFallback() {
+            isFirebaseActive = false;
+            if (!localStorage.getItem("3_8_counsel_reservations")) {
+                const initial = {};
+                // Pre-populate 28 slots
+                DATES.forEach(d => {
+                    for (let i = 0; i < 7; i++) {
+                        initial[`${d.code}_${i}`] = {
+                            dateCode: d.code,
+                            slotId: i,
+                            reserved: false,
+                            studentNo: "",
+                            studentName: "",
+                            phone: "",
+                            passcode: "",
+                            universitySheet: null,
+                            updatedAt: new Date().toISOString()
+                        };
+                    }
+                });
+                localStorage.setItem("3_8_counsel_reservations", JSON.stringify(initial));
+            }
+        }
+
+        // Core Sync Controller
+        function syncData() {
+            if (isFirebaseActive) {
+                const finalAppId = typeof __app_id !== 'undefined' ? __app_id : appId;
+                // Query Rule 1 compliant path
+                const dataCollectionRef = collection(db, 'artifacts', finalAppId, 'public', 'data', 'reservations');
+                
+                // Real-time synchronization
+                onSnapshot(dataCollectionRef, (snapshot) => {
+                    const freshData = {};
+                    snapshot.forEach(doc => {
+                        freshData[doc.id] = doc.data();
+                    });
+                    
+                    // Fill default structures if empty in remote
+                    DATES.forEach(d => {
+                        for (let i = 0; i < 7; i++) {
+                            const key = `${d.code}_${i}`;
+                            if (!freshData[key]) {
+                                freshData[key] = {
+                                    dateCode: d.code,
+                                    slotId: i,
+                                    reserved: false,
+                                    studentNo: "",
+                                    studentName: "",
+                                    phone: "",
+                                    passcode: "",
+                                    universitySheet: null,
+                                    updatedAt: new Date().toISOString()
+                                };
+                            }
+                        }
+                    });
+
+                    reservationData = freshData;
+                    renderSlots();
+                    updateTeacherView();
+                    updateLoggedInState();
+                }, (error) => {
+                    console.error("Firestore sync error:", error);
+                });
+            } else {
+                // LocalStorage Synchronizer
+                const localStr = localStorage.getItem("3_8_counsel_reservations");
+                reservationData = JSON.parse(localStr || "{}");
+                renderSlots();
+                updateTeacherView();
+                updateLoggedInState();
+            }
+        }
+
+        // Save reservation record
+        async function persistRecord(key, data) {
+            if (isFirebaseActive) {
+                try {
+                    const finalAppId = typeof __app_id !== 'undefined' ? __app_id : appId;
+                    const docRef = doc(db, 'artifacts', finalAppId, 'public', 'data', 'reservations', key);
+                    await setDoc(docRef, data);
+                    return true;
+                } catch (e) {
+                    console.error("Firestore write failed:", e);
+                    showAlert("error", "데이터 저장에 실패했습니다. 다시 시도해 주세요.");
+                    return false;
+                }
+            } else {
+                reservationData[key] = data;
+                localStorage.setItem("3_8_counsel_reservations", JSON.stringify(reservationData));
+                renderSlots();
+                updateTeacherView();
+                updateLoggedInState();
+                return true;
+            }
+        }
+
+        // Render 7 slots depending on selected date tab
+        function renderSlots() {
+            const container = document.getElementById("slots-container");
+            container.innerHTML = "";
+
+            const targetDate = DATES[currentSelectedDateIndex];
+
+            for (let i = 0; i < 7; i++) {
+                const slotDef = SLOT_DEFINITIONS[i];
+                const key = `${targetDate.code}_${i}`;
+                const data = reservationData[key] || { reserved: false };
+
+                const card = document.createElement("div");
+                card.className = "bg-white rounded-xl border p-4 flex flex-col justify-between transition-all duration-200 shadow-sm ";
+                
+                if (data.reserved) {
+                    // Reserved state styling
+                    card.className += "border-slate-100 opacity-90";
+                    // Mask name like 김*우
+                    const maskedName = maskName(data.studentName);
+                    
+                    card.innerHTML = `
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-slate-100 text-slate-500 text-[11px] font-bold px-2 py-0.5 rounded-md">상담 슬롯 ${i+1}</span>
+                            <span class="bg-rose-50 text-rose-600 text-xs font-semibold px-2.5 py-0.5 rounded-full flex items-center">
+                                <span class="w-1.5 h-1.5 bg-rose-500 rounded-full mr-1.5 inline-block"></span>예약 완료
+                            </span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800">${slotDef.start} ~ ${slotDef.end}</h4>
+                        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-500"><i class="fa-solid fa-user mr-1"></i>예약자: <strong class="text-slate-700">${data.studentNo} ${maskedName}</strong></span>
+                            <span class="text-[10px] text-amber-600 font-medium">${data.universitySheet ? '<i class="fa-solid fa-file-circle-check text-emerald-600"></i> 희망대학 종이 제출완료' : '<i class="fa-solid fa-triangle-exclamation"></i> 서류 대기중'}</span>
+                        </div>
+                        <button disabled class="w-full mt-4 bg-slate-100 text-slate-400 font-bold py-2 rounded-lg text-xs cursor-not-allowed">선택 불가</button>
+                    `;
+                } else {
+                    // Available state styling
+                    card.className += "border-indigo-100 hover:border-indigo-400 hover:shadow-md";
+                    card.innerHTML = `
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-indigo-50 text-indigo-700 text-[11px] font-bold px-2 py-0.5 rounded-md">상담 슬롯 ${i+1}</span>
+                            <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-2.5 py-0.5 rounded-full flex items-center">
+                                <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full mr-1.5 inline-block"></span>예약 가능
+                            </span>
+                        </div>
+                        <h4 class="text-lg font-bold text-indigo-950">${slotDef.start} ~ ${slotDef.end}</h4>
+                        <div class="mt-3 pt-3 border-t border-slate-50 text-xs text-slate-400">
+                            <span><i class="fa-regular fa-clock mr-1"></i>30분 진행 (쉬는 시간 10분)</span>
+                        </div>
+                        <button onclick="openReserveModal('${targetDate.code}', ${i})" class="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg text-xs transition duration-200">선택하기</button>
+                    `;
+                }
+
+                container.appendChild(card);
+            }
+        }
+
+        // Masking logic
+        function maskName(name) {
+            if (!name) return "";
+            if (name.length <= 2) {
+                return name[0] + "*";
+            }
+            return name[0] + "*".repeat(name.length - 2) + name[name.length - 1];
+        }
+
+        // Tab and Date switches
+        window.selectDate = function(index) {
+            currentSelectedDateIndex = index;
+            document.querySelectorAll(".date-tab").forEach((tab, i) => {
+                if (i === index) {
+                    tab.className = "date-tab py-3 text-center rounded-lg transition-all duration-200 font-bold text-sm bg-white text-indigo-900 shadow-sm";
+                } else {
+                    tab.className = "date-tab py-3 text-center rounded-lg transition-all duration-200 font-bold text-sm text-slate-600 hover:bg-slate-50";
+                }
+            });
+            renderSlots();
+        }
+
+        window.switchTab = function(tabId) {
+            // Hide all
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+            
+            // Show target
+            document.getElementById(`tab-${tabId}`).classList.remove("hidden");
+
+            // Update Tab buttons styling
+            const clientBtn = document.getElementById("btn-tab-client");
+            const checkBtn = document.getElementById("btn-tab-check");
+            const teacherBtn = document.getElementById("btn-tab-teacher");
+
+            [clientBtn, checkBtn, teacherBtn].forEach(btn => {
+                btn.className = "px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 text-indigo-100 hover:text-white hover:bg-white/10";
+            });
+
+            if (tabId === 'client') {
+                clientBtn.className = "px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 bg-white/10 text-white hover:bg-white/20";
+                renderSlots();
+            } else if (tabId === 'check') {
+                checkBtn.className = "px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 bg-white/10 text-white hover:bg-white/20";
+            } else if (tabId === 'teacher') {
+                teacherBtn.className = "px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 bg-white/10 text-white hover:bg-white/20";
+            }
+        }
+
+        // Booking modal controls
+        window.openReserveModal = function(dateCode, slotId) {
+            const dateObj = DATES.find(d => d.code === dateCode);
+            const slotDef = SLOT_DEFINITIONS[slotId];
+            activeReservationTarget = { dateCode, slotId };
+
+            document.getElementById("reserve-target-time").innerText = `${dateObj.label} ${slotDef.start} ~ ${slotDef.end} [슬롯 ${slotId + 1}]`;
+            
+            // Reset modal inputs
+            document.getElementById("input-student-no").value = "";
+            document.getElementById("input-student-name").value = "";
+            document.getElementById("input-passcode").value = "";
+            document.getElementById("input-phone").value = "";
+
+            const modal = document.getElementById("modal-reserve");
+            modal.classList.remove("hidden");
+            setTimeout(() => {
+                modal.classList.add("opacity-100");
+                document.getElementById("modal-reserve-content").classList.remove("scale-95");
+            }, 10);
+        }
+
+        window.closeReserveModal = function() {
+            const modal = document.getElementById("modal-reserve");
+            modal.classList.remove("opacity-100");
+            document.getElementById("modal-reserve-content").classList.add("scale-95");
+            setTimeout(() => {
+                modal.classList.add("hidden");
+            }, 200);
+            activeReservationTarget = null;
+        }
+
+        // Reservation processing
+        window.submitReservation = async function() {
+            if (!activeReservationTarget) return;
+
+            const studentNo = document.getElementById("input-student-no").value.trim();
+            const name = document.getElementById("input-student-name").value.trim();
+            const passcode = document.getElementById("input-passcode").value.trim();
+            const phone = document.getElementById("input-phone").value.trim();
+
+            if (!studentNo || studentNo.length !== 5) {
+                showAlert("warning", "정확한 학번 5자리를 입력해 주세요.\n(예: 30801)");
+                return;
+            }
+            if (!name) {
+                showAlert("warning", "학생의 이름을 실명으로 입력해 주세요.");
+                return;
+            }
+            if (!passcode || passcode.length !== 4 || isNaN(passcode)) {
+                showAlert("warning", "비밀번호는 숫자 4자리로 정확히 입력해 주세요.\n(예약 수정 및 서류 제출에 사용됩니다)");
+                return;
+            }
+            if (!phone) {
+                showAlert("warning", "비상연락망 혹은 개인 휴대전화 번호를 입력해 주세요.");
+                return;
+            }
+
+            // Realtime Double-Booking Conflict check before saving
+            const key = `${activeReservationTarget.dateCode}_${activeReservationTarget.slotId}`;
+            
+            if (isFirebaseActive) {
+                const finalAppId = typeof __app_id !== 'undefined' ? __app_id : appId;
+                const docRef = doc(db, 'artifacts', finalAppId, 'public', 'data', 'reservations', key);
+                const currentDoc = await getDoc(docRef);
+                if (currentDoc.exists() && currentDoc.data().reserved) {
+                    showAlert("error", "앗! 방금 전 다른 친구가 먼저 해당 시간을 예약했습니다.\n다른 시간대를 예약해 주세요!");
+                    closeReserveModal();
+                    return;
+                }
+            } else {
+                if (reservationData[key] && reservationData[key].reserved) {
+                    showAlert("error", "앗! 다른 친구가 해당 시간을 먼저 예약했습니다.");
+                    closeReserveModal();
+                    return;
+                }
+            }
+
+            // Save object
+            const payload = {
+                dateCode: activeReservationTarget.dateCode,
+                slotId: activeReservationTarget.slotId,
+                reserved: true,
+                studentNo: studentNo,
+                studentName: name,
+                phone: phone,
+                passcode: passcode,
+                universitySheet: null, // Start empty, will be added later
+                updatedAt: new Date().toISOString()
+            };
+
+            const success = await persistRecord(key, payload);
+            if (success) {
+                showAlert("success", `${name}님, 예약이 무사히 완료되었습니다!\n\n희망대학 정보지는 나중에 '예약 확인/대학제출' 메뉴에서 학번과 비밀번호로 로그인하여 업로드하실 수 있습니다.`);
+                closeReserveModal();
+            }
+        }
+
+        // Verify reservation & login inside tab 2
+        window.verifyAndLoadMyReservation = function() {
+            const studentNo = document.getElementById("check-student-no").value.trim();
+            const passcode = document.getElementById("check-passcode").value.trim();
+
+            if (!studentNo || !passcode) {
+                showAlert("warning", "학번과 비밀번호를 모두 입력해 주세요.");
+                return;
+            }
+
+            // Seek reservation record
+            let found = null;
+            let foundKey = null;
+
+            Object.entries(reservationData).forEach(([key, val]) => {
+                if (val.reserved && val.studentNo === studentNo && val.passcode === passcode) {
+                    found = val;
+                    foundKey = key;
+                }
+            });
+
+            if (found) {
+                loggedInReservation = { key: foundKey, data: found };
+                updateLoggedInState();
+            } else {
+                showAlert("error", "일치하는 예약 정보를 찾을 수 없습니다.\n학번이나 비밀번호를 다시 확인해 주세요.");
+            }
+        }
+
+        // Updates user view panel based on loggedIn status
+        function updateLoggedInState() {
+            const loginSection = document.getElementById("check-login-section");
+            const detailsSection = document.getElementById("check-details-section");
+
+            if (loggedInReservation) {
+                // Ensure we use the latest synchronized reservation record if it changed
+                const latestData = reservationData[loggedInReservation.key];
+                if (latestData) {
+                    loggedInReservation.data = latestData;
+                }
+
+                loginSection.classList.add("hidden");
+                detailsSection.classList.remove("hidden");
+
+                // Fill values
+                const data = loggedInReservation.data;
+                const dateObj = DATES.find(d => d.code === data.dateCode);
+                const slotDef = SLOT_DEFINITIONS[data.slotId];
+
+                document.getElementById("badge-my-no").innerText = `학번: ${data.studentNo}`;
+                document.getElementById("text-my-name").innerText = `${data.studentName} 학생`;
+                document.getElementById("text-my-datetime").innerText = `${dateObj.label} / ${slotDef.start} ~ ${slotDef.end} (슬롯 ${data.slotId + 1})`;
+                document.getElementById("text-my-phone").innerText = data.phone;
+
+                // Document Sheet Preview if already uploaded
+                const promptEl = document.getElementById("upload-prompt");
+                const previewEl = document.getElementById("image-preview-container");
+                const previewImg = document.getElementById("img-preview");
+                const filenameText = document.getElementById("preview-filename");
+
+                if (data.universitySheet) {
+                    promptEl.classList.add("hidden");
+                    previewEl.classList.remove("hidden");
+                    previewImg.src = data.universitySheet;
+                    filenameText.innerText = "제출된 희망 대학 신청서 (등록 완료)";
+                } else {
+                    if (fileUploadBase64) {
+                        promptEl.classList.add("hidden");
+                        previewEl.classList.remove("hidden");
+                        previewImg.src = fileUploadBase64;
+                        filenameText.innerText = `업로드 준비 완료: ${fileUploadName}`;
+                    } else {
+                        promptEl.classList.remove("hidden");
+                        previewEl.classList.add("hidden");
+                    }
+                }
+            } else {
+                loginSection.classList.remove("hidden");
+                detailsSection.classList.add("hidden");
+                
+                // Clear state
+                fileUploadBase64 = null;
+                fileUploadName = null;
+                document.getElementById("file-university").value = "";
+            }
+        }
+
+        window.logoutMyReservation = function() {
+            loggedInReservation = null;
+            updateLoggedInState();
+        }
+
+        // Image file reading with Compression to fit safely under FireStore document limits (max 1MB, optimized to ~100kb)
+        window.handleFileSelect = function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            if (!file.type.match('image.*')) {
+                showAlert("warning", "이미지 파일만 선택해 주세요.");
+                return;
+            }
+
+            fileUploadName = file.name;
+            const reader = new FileReader();
+            
+            reader.onload = function(evt) {
+                const img = new Image();
+                img.onload = function() {
+                    // Maximum dimensions for server performance and size management
+                    const maxW = 900;
+                    const maxH = 1200;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxW || height > maxH) {
+                        const ratio = Math.min(maxW / width, maxH / height);
+                        width = width * ratio;
+                        height = height * ratio;
+                    }
+
+                    // Canvas Resizing
+                    const canvas = document.createElement("canvas");
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // High efficiency compressed format (JPEG format at 0.65 quality yields highly legible sheets under 120kb)
+                    const base64 = canvas.toDataURL("image/jpeg", 0.65);
+                    fileUploadBase64 = base64;
+                    
+                    updateLoggedInState();
+                };
+                img.src = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        window.removeSelectedFile = function(e) {
+            e.stopPropagation();
+            e.preventDefault();
+            fileUploadBase64 = null;
+            fileUploadName = null;
+            document.getElementById("file-university").value = "";
+            
+            // If they are clearing an already saved document we must persist this on saving
+            if (loggedInReservation && loggedInReservation.data.universitySheet) {
+                loggedInReservation.data.universitySheet = null;
+            }
+            updateLoggedInState();
+        }
+
+        // Submitting modified student record with their document attached
+        window.saveUniversitySheet = async function() {
+            if (!loggedInReservation) return;
+
+            const record = loggedInReservation.data;
+            const key = loggedInReservation.key;
+
+            if (fileUploadBase64) {
+                record.universitySheet = fileUploadBase64;
+            }
+
+            if (!record.universitySheet) {
+                showAlert("warning", "희망대학 정보 파일을 사진 혹은 스캔본으로 첨부하여 올려주세요.");
+                return;
+            }
+
+            record.updatedAt = new Date().toISOString();
+
+            const success = await persistRecord(key, record);
+            if (success) {
+                showAlert("success", "희망 대학 신청서가 성공적으로 등록 및 업데이트되었습니다!");
+                fileUploadBase64 = null;
+                fileUploadName = null;
+                updateLoggedInState();
+            }
+        }
+
+        // Cancel Reservation Entirely
+        window.cancelMyReservation = async function() {
+            if (!loggedInReservation) return;
+
+            // Custom Dialog confirmation simulation
+            const confirmed = confirm("정말로 수시 상담 예약을 취소하시겠습니까?\n취소하시면 즉시 다른 친구들이 이 시간대에 예약할 수 있게 열립니다.");
+            if (!confirmed) return;
+
+            const key = loggedInReservation.key;
+            const clearedRecord = {
+                dateCode: loggedInReservation.data.dateCode,
+                slotId: loggedInReservation.data.slotId,
+                reserved: false,
+                studentNo: "",
+                studentName: "",
+                phone: "",
+                passcode: "",
+                universitySheet: null,
+                updatedAt: new Date().toISOString()
+            };
+
+            const success = await persistRecord(key, clearedRecord);
+            if (success) {
+                showAlert("success", "예약이 완전히 취소되었습니다. 대단히 감사합니다.");
+                loggedInReservation = null;
+                updateLoggedInState();
+                switchTab('client');
+            }
+        }
+
+        // Admin credentials verification
+        window.verifyTeacherAccess = function() {
+            const inputVal = document.getElementById("teacher-passcode").value.trim();
+            // Default Master Passcode: 3838 (3학년 8반)
+            if (inputVal === "3838") {
+                teacherAccessVerified = true;
+                document.getElementById("teacher-lock-screen").classList.add("hidden");
+                document.getElementById("teacher-console").classList.remove("hidden");
+                updateTeacherView();
+            } else {
+                showAlert("error", "마스터 비밀번호가 틀렸습니다.\n선생님 고유 비밀번호를 확인해 주세요.");
+            }
+        }
+
+        window.logoutTeacher = function() {
+            teacherAccessVerified = false;
+            document.getElementById("teacher-passcode").value = "";
+            document.getElementById("teacher-lock-screen").classList.remove("hidden");
+            document.getElementById("teacher-console").classList.add("hidden");
+        }
+
+        // Build Consolidated Teacher Master Grid
+        function updateTeacherView() {
+            if (!teacherAccessVerified) return;
+
+            const tbody = document.getElementById("teacher-table-body");
+            tbody.innerHTML = "";
+
+            let totalReserved = 0;
+            let totalSheets = 0;
+
+            // Loop sorted elements to table representation
+            DATES.forEach(d => {
+                for (let i = 0; i < 7; i++) {
+                    const key = `${d.code}_${i}`;
+                    const data = reservationData[key] || { reserved: false };
+                    const slotDef = SLOT_DEFINITIONS[i];
+
+                    const tr = document.createElement("tr");
+                    tr.className = "hover:bg-slate-50 transition-colors duration-150";
+
+                    let cellStatus = "";
+                    let cellAction = "";
+
+                    if (data.reserved) {
+                        totalReserved++;
+                        const sheetStatus = data.universitySheet 
+                            ? `<span onclick="openViewerModal('${data.studentNo}', '${data.studentName}', '${key}')" class="bg-emerald-100 hover:bg-emerald-200 cursor-pointer text-emerald-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-file-image mr-1"></i>제출 완료 (보기)</span>`
+                            : `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-hourglass-start mr-1"></i>서류 미지출</span>`;
+
+                        if (data.universitySheet) totalSheets++;
+
+                        cellStatus = `
+                            <td class="py-3 px-4 font-bold text-slate-800">${data.studentNo}</td>
+                            <td class="py-3 px-4 font-bold text-slate-800">${data.studentName}</td>
+                            <td class="py-3 px-4 text-slate-500">${data.phone}</td>
+                            <td class="py-3 px-4 text-center">${sheetStatus}</td>
+                        `;
+                        
+                        cellAction = `
+                            <button onclick="clearReservationForce('${key}', '${data.studentName}')" class="text-rose-500 hover:text-rose-700 hover:bg-rose-50 px-2 py-1 rounded text-xs font-semibold transition">
+                                <i class="fa-solid fa-trash-can mr-1"></i>예약 강제 취소
+                            </button>
+                        `;
+                    } else {
+                        cellStatus = `
+                            <td class="py-3 px-4 text-slate-300">-</td>
+                            <td class="py-3 px-4 text-slate-300 italic">미예약 슬롯</td>
+                            <td class="py-3 px-4 text-slate-300">-</td>
+                            <td class="py-3 px-4 text-center"><span class="text-slate-300">-</span></td>
+                        `;
+                        
+                        cellAction = `
+                            <span class="text-xs text-emerald-600 font-medium bg-emerald-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-circle-check mr-1"></i>예약 가능</span>
+                        `;
+                    }
+
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 font-semibold text-slate-600">${d.label} <span class="text-[11px] text-slate-400">(${i+1}회차)</span></td>
+                        <td class="py-3 px-4 font-semibold text-slate-900">${slotDef.start} ~ ${slotDef.end}</td>
+                        ${cellStatus}
+                        <td class="py-3 px-4 text-center">${cellAction}</td>
+                    `;
+
+                    tbody.appendChild(tr);
+                }
+            });
+
+            // Set Stats numbers
+            document.getElementById("stat-reserved").innerText = `${totalReserved}명`;
+            document.getElementById("stat-empty").innerText = `${28 - totalReserved}개`;
+            document.getElementById("stat-uploaded font-bold").innerText = `${totalSheets}건`;
+        }
+
+        // Teacher 강제 취소 (Admin Force Removal)
+        window.clearReservationForce = async function(key, name) {
+            const confirmed = confirm(`선생님 권한으로 [${name}] 학생의 예약을 강제 취소 처리하시겠습니까?\n취소하면 해당 시간은 즉시 공석으로 전환됩니다.`);
+            if (!confirmed) return;
+
+            const split = key.split("_");
+            const clearedRecord = {
+                dateCode: split[0],
+                slotId: parseInt(split[1]),
+                reserved: false,
+                studentNo: "",
+                studentName: "",
+                phone: "",
+                passcode: "",
+                universitySheet: null,
+                updatedAt: new Date().toISOString()
+            };
+
+            const success = await persistRecord(key, clearedRecord);
+            if (success) {
+                showAlert("success", `${name} 학생의 예약을 강제로 취소 처리했습니다.`);
+            }
+        }
+
+        // Export data to Clipboard for Easy copy-paste to Excel
+        window.exportReservations = function() {
+            let csvText = "구분\t날짜\t회차\t상담시간\t학번\t이름\t연락처\t서류제출여부\n";
+            DATES.forEach(d => {
+                for (let i = 0; i < 7; i++) {
+                    const key = `${d.code}_${i}`;
+                    const data = reservationData[key] || { reserved: false };
+                    const slotDef = SLOT_DEFINITIONS[i];
+                    
+                    const dateStr = d.label;
+                    const sessionNo = `${i + 1}회차`;
+                    const timeStr = `${slotDef.start} ~ ${slotDef.end}`;
+                    
+                    if (data.reserved) {
+                        const sheetYN = data.universitySheet ? "제출 완료" : "미제출";
+                        csvText += `예약\t${dateStr}\t${sessionNo}\t${timeStr}\t${data.studentNo}\t${data.studentName}\t${data.phone}\t${sheetYN}\n`;
+                    } else {
+                        csvText += `공석\t${dateStr}\t${sessionNo}\t${timeStr}\t-\t-\t-\t-\n`;
+                    }
+                }
+            });
+
+            // Copy to clipboard rule compatible
+            const textarea = document.createElement("textarea");
+            textarea.value = csvText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            showAlert("success", "상담 명단 데이터가 클립보드에 탭 구분 형식으로 복사되었습니다!\n엑셀(Excel)에 [붙여넣기(Ctrl+V)] 하시면 한 번에 정리됩니다.");
+        }
+
+        // View University Document Modal Control
+        window.openViewerModal = function(studentNo, name, key) {
+            const data = reservationData[key];
+            if (!data || !data.universitySheet) return;
+
+            document.getElementById("viewer-title").innerText = `[${studentNo} ${name}] 학생 희망 대학 신청서`;
+            document.getElementById("viewer-image").src = data.universitySheet;
+
+            const modal = document.getElementById("modal-viewer");
+            modal.classList.remove("hidden");
+            setTimeout(() => {
+                modal.classList.add("opacity-100");
+            }, 10);
+        }
+
+        window.closeViewerModal = function() {
+            const modal = document.getElementById("modal-viewer");
+            modal.classList.remove("opacity-100");
+            setTimeout(() => {
+                modal.classList.add("hidden");
+            }, 200);
+        }
+
+        // Custom alert dialog interface (Avoiding native alert blocking)
+        window.showAlert = function(type, message) {
+            const modal = document.getElementById("modal-alert");
+            const iconBox = document.getElementById("alert-icon");
+            const titleEl = document.getElementById("alert-title");
+            const msgEl = document.getElementById("alert-msg");
+
+            msgEl.innerText = message;
+            
+            // Icon customization
+            if (type === "success") {
+                iconBox.className = "w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 bg-emerald-100 text-emerald-600";
+                iconBox.innerHTML = '<i class="fa-solid fa-circle-check text-xl"></i>';
+                titleEl.innerText = "성공";
+            } else if (type === "error") {
+                iconBox.className = "w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 bg-rose-100 text-rose-600";
+                iconBox.innerHTML = '<i class="fa-solid fa-circle-xmark text-xl"></i>';
+                titleEl.innerText = "오류 발생";
+            } else if (type === "warning") {
+                iconBox.className = "w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 bg-amber-100 text-amber-600";
+                iconBox.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-xl"></i>';
+                titleEl.innerText = "확인 요망";
+            } else {
+                iconBox.className = "w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 bg-indigo-100 text-indigo-600";
+                iconBox.innerHTML = '<i class="fa-solid fa-circle-info text-xl"></i>';
+                titleEl.innerText = "안내";
+            }
+
+            modal.classList.remove("hidden");
+        }
+
+        window.closeAlert = function() {
+            document.getElementById("modal-alert").classList.add("hidden");
+        }
+
+        // Initialize execution on load
+        window.onload = function() {
+            setupFirebase();
+        }
+
+    </script>
+</body>
+</html>
